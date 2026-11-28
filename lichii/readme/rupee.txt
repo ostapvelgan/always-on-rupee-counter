@@ -1,0 +1,69 @@
+{TITLE}
+{UNDERLINE}
+For The Legend of Zelda: Ocarina of Time (Nintendo Switch 2) on the Lichii emulator.
+Game update v131072, main Build ID E0F3CCFAF50065AE4EA01EB5AEB13B1A45DA3348.
+
+TEST BUILD - statically validated and emulated offline; see "Status" below.
+
+What it does
+------------
+[ONLY] Keeps the game's own Rupee counter on screen during normal play, showing your
+[ONLY] current Rupees only (no wallet capacity).
+[MAX] Keeps the game's own Rupee counter on screen during normal play, showing your
+[MAX] current Rupees and your wallet capacity.
+  * The original Rupee icon, digits and styling are the game's own.
+  * It hides with the rest of the HUD (menus, dialogue, cutscenes) and gives way
+    to the game whenever a shop or event shows its own counter.
+  * The "Saving" notice appears beneath the counter, and the small location name
+    appears at the top centre of the screen.
+  * Works alone, and together with HUD of Time (the clock stacks above it) and
+    Edge-to-Edge Ultrawide HUD (the counter follows the HUD to the screen edge).
+
+Install
+-------
+1. In Lichii: right-click the game > Properties > Add-Ons > Import Mod from ZIP.
+2. Untick or delete EVERY earlier "Always-On Rupee Counter" entry (v0.5 - v0.8)
+   and the other variant of this version. Only one Rupee counter may be enabled.
+3. If you use HUD of Time or Edge-to-Edge Ultrawide HUD, update them to the
+   matching suite builds (HUD of Time v1.3, Edge-to-Edge v0.4). Older builds of
+   those mods do not work with this one.
+4. Restart the game.
+
+The mod folder holds exefs/E0F3...3348.ips (three small records) and
+exefs/{SUBSDK} (the counter's code). No game files are included.
+
+Compatibility
+-------------
+  * Ultrawide mod (craftycorvid): every release from 1.0.0 to 1.2.0, any screen
+    variant. Not required.
+  * Lichii built-in patches (Max Resolution, Dynamic FPS, FPS Unlock, Texture
+    Pool x2, DLSS render scale): none is displaced. Earlier builds of this mod
+    made Lichii 160+ skip "Texture Pool x2".
+  * Sprint (subsdk8), PS5 / controller UI mods (RomFS only): no shared files.
+  * Another mod that ships its own exefs/{SUBSDK} cannot be enabled together
+    with this one.
+
+Status
+------
+The counter logic is the v0.7 routine that was verified in game; what changed is
+where the code lives (its own module instead of spare space inside the game's
+executable). The build passes the suite's static validator and the frame-by-frame
+emulation tests. It has NOT yet been played. Please confirm in game before
+treating it as a release: counter appears, updates on pickup/spending, wallet
+upgrade, shop, dialogue, pause, scene change, Auto-Save and location name.
+
+In the emulator log, a working install prints "[rupee] module ready" once, then
+"[rupee] s st=..." about once a second. "[rupee] bridge unavailable" means the
+.ips was not applied (wrong game build, or the mod folder is incomplete).
+
+Changes
+-------
+v0.9  Compatibility rebuild. The counter's code moved out of the game
+      executable's spare space into its own module, so it no longer collides
+      with the Ultrawide mod (any version) or with Lichii's built-in patches.
+      Follows Edge-to-Edge on every Ultrawide screen variant.
+v0.8  (test only) Relocated for Ultrawide v1.2; not compatible with older
+      Ultrawide releases.
+v0.7  "Saving" notice beneath the counter; location name at the top centre.
+v0.6  Current Only variant.
+v0.5  First working release.

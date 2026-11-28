@@ -1,0 +1,9 @@
+{
+  "mod": "Always-On Rupee Counter",
+  "about": "Runtime form of nx2/hhs_sites/rupee.json: the scheduler call site as native; the guard settled-close (function 0x33C3B10, at 0x33C3B88, target 0x2CDEF0, label 0x33C3BA4) as a callee hook plus a wrapper of its function. Analysis: rupee_rt.c.",
+  "sites": [
+    {"id": "scheduler", "kind": "call", "at": "0x340A4C0", "target": "0x33983C0", "host": "hhs_sched_hook"},
+    {"id": "settled-close-fn", "kind": "entry", "function": "0x33C3B10", "host": "hhs_rupee_rt_close_fn", "replace": true},
+    {"id": "settled-close", "kind": "call", "at": "0x33C3B88", "target": "0x2CDEF0", "host": "hhs_rupee_rt_close_call"}
+  ]
+}

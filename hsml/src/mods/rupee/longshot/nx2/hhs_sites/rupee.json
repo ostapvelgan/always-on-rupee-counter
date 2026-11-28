@@ -1,0 +1,9 @@
+{
+  "mod": "Always-On Rupee Counter",
+  "about": "Lichii registry mods.rupee: scheduler 0x340A4C0 (bl 0x33983C0); settled close 0x33C3B80 (mov x0, x19), here the call after it (bl 0x2CDEF0 at 0x33C3B88) in f 0x33C3B10, skipping to 0x33C3BA4 as the Lichii bridge did",
+  "sites": [
+    {"id": "scheduler", "kind": "call", "at": "0x340A4C0", "target": "0x33983C0", "host": "hhs_sched_hook"},
+    {"id": "settled-close", "kind": "guard", "function": "0x33C3B10", "at": "0x33C3B88", "target": "0x2CDEF0",
+     "label": "0x33C3BA4", "host": "hhs_rupee_defer_close"}
+  ]
+}
